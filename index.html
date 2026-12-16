@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOIS® — AW26 Digital Wardrobe</title>
+<meta name="description" content="LOIS — an independent design study. AW26 capsule collection, ten silhouettes.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+<header class="site-head">
+  <a class="logo" href="#top">LOIS<sup>®</sup></a>
+  <nav class="main-nav">
+    <a href="#rail" data-i18n="nav.rail"></a>
+    <a href="#collection" data-i18n="nav.collection"></a>
+    <a href="#studio" data-i18n="nav.studio"></a>
+  </nav>
+  <div class="head-right">
+    <button id="langBtn" class="lang-btn" type="button">中文</button>
+    <span class="saved-pill"><span data-i18n="nav.saved"></span> <b id="savedCount">0</b></span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-left">
+      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+      <h1 class="hero-title" data-i18n="hero.title"></h1>
+    </div>
+    <div class="hero-right">
+      <p data-i18n="hero.l1"></p>
+      <p data-i18n="hero.l2"></p>
+      <a class="link-arrow" href="#collection" data-i18n="hero.cta"></a>
+    </div>
+  </section>
+
+  <section class="rail-sec" id="rail">
+    <div class="rail-tools">
+      <div class="tabs" id="tabs"></div>
+      <div class="rail-hints">
+        <span class="hint" data-i18n="rail.hover"></span>
+        <button id="replayBtn" class="hint link-underline" type="button" data-i18n="rail.replay"></button>
+      </div>
+    </div>
+    <p class="rail-label" data-i18n="rail.label"></p>
+    <div class="rail-wrap" id="railWrap">
+      <div class="rail-line"></div>
+      <div class="rail-track" id="railTrack"></div>
+    </div>
+
+    <div class="infobar">
+      <div class="infobar-top">
+        <span class="micro" data-i18n="bar.motto"></span>
+        <span class="micro" data-i18n="bar.aw"></span>
+      </div>
+      <div class="infobar-main">
+        <div class="bar-left">
+          <span id="barIndex" class="bar-index"></span>
+          <div class="bar-id">
+            <p id="barCat" class="eyebrow"></p>
+            <h2 id="barName" class="bar-name"></h2>
+          </div>
+        </div>
+        <div class="bar-right">
+          <button id="prevBtn" class="circle-btn" type="button" aria-label="previous">←</button>
+          <button id="nextBtn" class="circle-btn" type="button" aria-label="next">→</button>
+          <button id="exploreBtn" class="black-btn" type="button"><span data-i18n="bar.explore"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-sec" id="collection">
+    <div class="grid-head">
+      <div>
+        <p class="eyebrow" data-i18n="grid.eyebrow"></p>
+        <h2 class="sec-title" data-i18n="grid.title"></h2>
+      </div>
+      <div class="grid-head-right">
+        <p data-i18n="grid.l1"></p>
+        <p data-i18n="grid.l2"></p>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="studio" id="studio">
+    <div class="studio-text">
+      <p class="eyebrow" data-i18n="studio.eyebrow"></p>
+      <h2 class="studio-title"><span class="accent" data-i18n="studio.t1"></span><br><span data-i18n="studio.t2"></span><br><span class="credit" data-i18n="studio.t3"></span></h2>
+      <p class="studio-body" data-i18n="studio.body"></p>
+      <a class="link-arrow" href="#rail" data-i18n="studio.cta"></a>
+    </div>
+    <div class="studio-fig">
+      <div id="studioImg" class="studio-img"></div>
+      <p id="studioCap" class="micro"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>© 2026 BianMa AIGC Studio</span>
+  <span data-i18n="foot.note"></span>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <span id="sheetRef" class="micro"></span>
+      <button id="closeBtn" class="link-underline" type="button"><span data-i18n="modal.close"></span></button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-left">
+        <div class="view-box" id="viewBox"><img id="viewImg" alt=""><video id="viewVid" controls loop muted playsinline preload="metadata"></video></div>
+        <div class="views" id="views"></div>
+        <p class="micro dim center" data-i18n="modal.caption"></p>
+      </div>
+      <div class="sheet-right">
+        <p id="mCat" class="eyebrow"></p>
+        <h3 id="mName" class="m-name"></h3>
+        <p id="mDesc" class="m-desc"></p>
+        <span id="mTag" class="chip"></span>
+        <div class="size-row">
+          <div>
+            <p class="micro" data-i18n="modal.size"></p>
+            <div class="sizes" id="sizes"></div>
+          </div>
+          <span class="micro dim" data-i18n="modal.preview"></span>
+        </div>
+        <button id="saveBtn" class="black-btn wide" type="button"></button>
+        <button id="copyBtn" class="line-btn wide" type="button"><span data-i18n="modal.copy"></span></button>
+        <p class="micro dim center" data-i18n="modal.localnote"></p>
+        <details class="details">
+          <summary data-i18n="modal.details"></summary>
+          <ul id="detailList"></ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
