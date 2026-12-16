@@ -105,9 +105,9 @@ function renderRail(animate){
     el.onclick = function(ev){
       if (isTouch()) {
         ev.stopPropagation();
+        if (Date.now() < suppressClick) return;
         if (state.hover && state.active === i) { openModal(p); return; }
-        state.active = i; state.hover = true; updateBar(); markActive();
-        el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+        focusIndex(i);
       } else { openModal(p); }
     };
     track.appendChild(el);
@@ -259,7 +259,7 @@ function init(){
     localStorage.setItem('lk_lang', state.lang);
     applyLang();
   };
-  $('#replayBtn').onclick = function(){ renderRail(true); };
+  $('#replayBtn').onclick = function(){ renderRail(true); bindRailSwipe(); };
   $('#prevBtn').onclick = function(){ step(-1); };
   $('#nextBtn').onclick = function(){ step(1); };
   $('#exploreBtn').onclick = function(){ var l=filtered(); openModal(l[Math.min(state.active,l.length-1)]); };
@@ -267,7 +267,7 @@ function init(){
   $('#modalBg').onclick = closeModal;
   document.addEventListener('click', function(e){
     if (!isTouch() || !state.hover) return;
-    if (!e.target.closest || !e.target.closest('#railTrack')) { state.hover = false; markActive(); }
+    if (!e.target.closest || !e.target.closest('#railTrack')) { state.hover = false; markActive(); var w = $('#railWrap'); if (w) w.classList.remove('locked'); }
   });
   document.addEventListener('keydown', function(e){
     if (e.key==='Escape') closeModal();
@@ -306,6 +306,38 @@ function init(){
   var m = location.hash.match(/piece-(\d+)/);
   if (m){ var n = parseInt(m[1],10); var p = PIECES.filter(function(x){return x.n===n;})[0]; if (p) setTimeout(function(){ openModal(p); }, 400); }
 }
+var suppressClick = 0;
+function focusIndex(i){
+  var l = filtered(); if (!l.length) return;
+  if (i < 0) i = 0; if (i > l.length - 1) i = l.length - 1;
+  state.active = i; state.hover = true;
+  updateBar(); markActive();
+  var wrap = $('#railWrap'); if (wrap) wrap.classList.add('locked');
+  var el = document.querySelectorAll('.piece')[i];
+  if (el) el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+}
+function bindRailSwipe(){
+  var wrap = $('#railWrap'); if (!wrap || wrap.dataset.swipe) return;
+  wrap.dataset.swipe = '1';
+  var x0 = 0, y0 = 0, dx = 0, dy = 0, live = false;
+  wrap.addEventListener('touchstart', function(e){
+    if (!isTouch() || !state.hover) { live = false; return; }
+    var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; dy = 0; live = true;
+  }, {passive:true});
+  wrap.addEventListener('touchmove', function(e){
+    if (!live) return; var t = e.touches[0]; dx = t.clientX - x0; dy = t.clientY - y0;
+  }, {passive:true});
+  wrap.addEventListener('touchend', function(){
+    if (!live) return; live = false;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    var dir = dx < 0 ? 1 : -1;              // finger left -> next (right side)
+    var l = filtered();
+    var ni = state.active + dir;
+    if (ni < 0 || ni > l.length - 1) return; // stop at the ends
+    suppressClick = Date.now() + 600;
+    focusIndex(ni);
+  });
+}
 function step(d){
   var l = filtered(); if(!l.length) return;
   state.active = (state.active + d + l.length) % l.length;
@@ -321,6 +353,6 @@ function initReveal(){
   }, { threshold: .12 });
   for (var j=0;j<els.length;j++){ els[j].classList.add('reveal'); io.observe(els[j]); }
 }
-document.addEventListener('DOMContentLoaded', function(){ init(); renderRail(true); });
+document.addEventListener('DOMContentLoaded', function(){ init(); renderRail(true); bindRailSwipe(); });
 window.addEventListener('load', initReveal);
 })();

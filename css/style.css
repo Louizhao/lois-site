@@ -264,3 +264,8 @@ img{max-width:100%;display:block}
     padding-top:22px;
   }
 }
+
+/* ===== MOBILE ONLY: swipe-to-switch ===== */
+@media (max-width:900px){
+  .rail-wrap.locked{overflow-x:hidden;touch-action:pan-y}
+}
