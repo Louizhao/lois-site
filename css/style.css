@@ -246,3 +246,21 @@ img{max-width:100%;display:block}
 @media (max-width:900px){
   .studio-fig.photo img{width:100%;max-width:100%}
 }
+
+/* ===== MOBILE ONLY (<=900px): title single line, static full-bleed rail, tap-to-focus ===== */
+@media (max-width:900px){
+  /* 1) headline smaller + forced single line, no wrap */
+  .hero{padding:40px 20px 18px}
+  .hero-title{font-size:clamp(22px,7.2vw,30px);white-space:nowrap;letter-spacing:-.02em;margin-top:10px}
+  .hero .eyebrow{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-right{display:none}
+
+  /* 2) rail bar becomes a static, full-bleed background of the scroller (never moves with garments) */
+  .rail-line{display:none}
+  .rail-wrap{
+    background:linear-gradient(180deg,#e6c79a 0%,#c89b6a 42%,#9c7440 100%) no-repeat;
+    background-size:100% 8px;
+    background-position:0 41px;
+    padding-top:22px;
+  }
+}

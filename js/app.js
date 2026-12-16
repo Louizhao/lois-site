@@ -1,6 +1,7 @@
 /* LOWKEY app logic — rail, modal, i18n, saved (localStorage). No external deps. */
 (function(){
 'use strict';
+function isTouch(){ return window.matchMedia && window.matchMedia('(hover:none)').matches; }
 var $ = function(s){ return document.querySelector(s); };
 var state = {
   hover: false,
@@ -101,7 +102,14 @@ function renderRail(animate){
     el.appendChild(gwrap); el.appendChild(lab);
     el.addEventListener('animationend', function(ev){ if (ev.animationName === 'hang') el.classList.remove('hang'); });
     el.onmouseenter = function(){ el.classList.remove('hang'); state.active = i; updateBar(); markActive(); };
-    el.onclick = function(){ openModal(p); };
+    el.onclick = function(ev){
+      if (isTouch()) {
+        ev.stopPropagation();
+        if (state.hover && state.active === i) { openModal(p); return; }
+        state.active = i; state.hover = true; updateBar(); markActive();
+        el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      } else { openModal(p); }
+    };
     track.appendChild(el);
   });
   markActive();
@@ -257,6 +265,10 @@ function init(){
   $('#exploreBtn').onclick = function(){ var l=filtered(); openModal(l[Math.min(state.active,l.length-1)]); };
   $('#closeBtn').onclick = closeModal;
   $('#modalBg').onclick = closeModal;
+  document.addEventListener('click', function(e){
+    if (!isTouch() || !state.hover) return;
+    if (!e.target.closest || !e.target.closest('#railTrack')) { state.hover = false; markActive(); }
+  });
   document.addEventListener('keydown', function(e){
     if (e.key==='Escape') closeModal();
     if (state.modal) return;
