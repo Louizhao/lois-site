@@ -269,3 +269,6 @@ img{max-width:100%;display:block}
 @media (max-width:900px){
   .rail-wrap.locked{overflow-x:hidden;touch-action:pan-y}
 }
+
+/* mobile: double tap opens detail, no browser zoom */
+@media (max-width:900px){ .piece{touch-action:manipulation} }

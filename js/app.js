@@ -106,7 +106,9 @@ function renderRail(animate){
       if (isTouch()) {
         ev.stopPropagation();
         if (Date.now() < suppressClick) return;
-        if (state.hover && state.active === i) { openModal(p); return; }
+        var now = Date.now();
+        if (lastTapIdx === i && now - lastTapTime < 320) { lastTapTime = 0; openModal(p); return; }
+        lastTapIdx = i; lastTapTime = now;
         focusIndex(i);
       } else { openModal(p); }
     };
@@ -307,6 +309,7 @@ function init(){
   if (m){ var n = parseInt(m[1],10); var p = PIECES.filter(function(x){return x.n===n;})[0]; if (p) setTimeout(function(){ openModal(p); }, 400); }
 }
 var suppressClick = 0;
+var lastTapIdx = -1, lastTapTime = 0;
 function focusIndex(i){
   var l = filtered(); if (!l.length) return;
   if (i < 0) i = 0; if (i > l.length - 1) i = l.length - 1;
